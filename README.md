@@ -10,19 +10,19 @@
 ![Build](https://img.shields.io/github/actions/workflow/status/kselionis/GeneLab/ci.yml?label=Build&logo=github)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 
-> **GeneLab** είναι ένα μοντέρνο bioinformatics εργαλείο για visualization και ανάλυση γονιδιακών δεδομένων.  
-> Κατασκευασμένο με **JavaFX**, προσφέρει εύκολο και καθαρό περιβάλλον για FASTA/FASTQ parsing, GC%, ORF analysis, και sequence visualization.
+> **GeneLab** is a modern desktop bioinformatics toolkit for analysing and visualising genetic sequence data.  
+> Built with **JavaFX**, it provides a clean interface for FASTA/FASTQ parsing, GC content, ORF detection and sequence visualisation.
 
 ---
 
 ## 🧠 Features
 
-✅ Φιλικό **GUI** με JavaFX  
-✅ Υποστήριξη αρχείων **FASTA / FASTQ**  
-✅ Υπολογισμός **Length**, **GC%**, **k-mer counts**  
-✅ Ανίχνευση **Open Reading Frames (ORFs)** σε 6 frames  
-✅ Οπτικοποίηση ORFs με highlights  
-✅ Επεκτάσιμο architecture (Alignment, Plots, Export κ.ά.)  
+✅ Clean, responsive **JavaFX GUI**  
+✅ **FASTA / FASTQ** file support  
+✅ **Length**, **GC%** and **k-mer count** statistics  
+✅ **Open Reading Frame (ORF)** detection across all 6 frames  
+✅ ORF visualisation with sequence highlighting  
+✅ Extensible service architecture (alignment, plots, export)  
 
 ---
 
@@ -36,23 +36,23 @@
 
 ## ⚙️ Requirements
 
-| Εξάρτηση | Έκδοση |
+| Dependency | Version |
 |-----------|--------|
-| **Java JDK** | 17 ή νεότερη |
+| **Java JDK** | 17 or newer |
 | **Maven** | 3.8+ |
-| **JavaFX SDK** | Περιλαμβάνεται μέσω Maven |
-| *(Προαιρετικό)* **WiX Toolset** | Για δημιουργία Windows `.msi` installer |
+| **JavaFX SDK** | Pulled in by Maven |
+| *(Optional)* **WiX Toolset** | Building the Windows `.msi` installer |
 
 ---
 
 ## 🚀 Run (Development Mode)
 
 ```bash
-# Clone το project
+# Clone the project
 git clone https://github.com/kselionis/GeneLab.git
 cd GeneLab
 
-# Τρέξε μέσω Maven
+# Run with Maven
 mvn clean javafx:run
 ```
 
@@ -65,18 +65,18 @@ mvn clean package -DskipTests
 java -jar target/genelab-0.1.0.jar
 ```
 
-> Αν εμφανιστεί “JavaFX runtime components are missing”, χρησιμοποίησε:
+> If you see “JavaFX runtime components are missing”, run it through Maven instead:
 > ```bash
 > mvn javafx:run
 > ```
 
 ---
 
-## 💾 Δημιουργία MSI Installer (Windows)
+## 💾 Build an MSI Installer (Windows)
 
-Απαραίτητα:
-- **WiX Toolset** στο PATH  
-- **jpackage** (έρχεται με JDK 17+)
+Requirements:
+- **WiX Toolset** on your PATH  
+- **jpackage** (ships with JDK 17+)
 
 ```bash
 mvn clean javafx:jlink
@@ -90,7 +90,7 @@ jpackage --type msi --name "GeneLab" ^
   --vendor "Konsel Labs"
 ```
 
-Το MSI δημιουργείται στο `dist/`.
+The installer is written to `dist/`.
 
 ---
 
@@ -132,7 +132,7 @@ mvn test
 
 **Konstantinos “Konsel” Selionis**  
 📍 Greece  
-💼 Computer Science & IT Student 
+💼 Informatics student, Ionian University 
 
 🔗 [GitHub @kselionis](https://github.com/kselionis)
 
