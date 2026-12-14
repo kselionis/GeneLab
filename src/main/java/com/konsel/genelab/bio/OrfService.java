@@ -44,7 +44,14 @@ public class OrfService {
                         int len = j + 3 - i;
                         if (len >= minLenNt) {
                             int dispFrame = sign * (frame + 1); // +1..+3 or -1..-3
-                            out.add(new Orf(i, j + 3, dispFrame));
+                            if (sign > 0) {
+                                out.add(new Orf(i, j + 3, dispFrame));
+                            } else {
+                                // s is the reverse complement: map [i, j+3) back to
+                                // forward-strand coordinates so callers can highlight it
+                                int n = s.length();
+                                out.add(new Orf(n - (j + 3), n - i, dispFrame));
+                            }
                         }
                         i = j; // resume right after the stop codon (loop adds 3)
                         break;

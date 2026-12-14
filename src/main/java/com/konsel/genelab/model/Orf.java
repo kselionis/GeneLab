@@ -1,7 +1,7 @@
 package com.konsel.genelab.model;
 
 public class Orf {
-    private final int start; // 0-based inclusive on forward strand
+    private final int start; // 0-based inclusive on the forward strand (also for minus-strand ORFs)
     private final int end; // exclusive
     private final int frame; // +1..+3 or -1..-3
 

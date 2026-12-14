@@ -39,4 +39,16 @@ class OrfServiceTest {
         List<Orf> orfs = OrfService.findOrfs("ATGAAATAA", 9); // 9 nt required, but len=9 passes
         assertTrue(orfs.stream().anyMatch(o -> o.getLenNt() == 9));
     }
+
+    @Test
+    void findOrfs_reverseStrandUsesForwardCoordinates() {
+        // Reverse complement of "GGGGTTACATT" is "AATGTAACCCC": ATG TAA at rc [1, 7),
+        // which is forward-strand [4, 10)
+        String fwd = "GGGGTTACATT";
+        List<Orf> orfs = OrfService.findOrfs(fwd, 6);
+        Orf rev = orfs.stream().filter(o -> o.getFrame() < 0).findFirst().orElseThrow();
+        assertEquals(4, rev.getStart());
+        assertEquals(10, rev.getEnd());
+        assertEquals("ATGTAA", OrfService.reverseComplement(fwd.substring(rev.getStart(), rev.getEnd())));
+    }
 }
