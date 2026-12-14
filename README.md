@@ -5,7 +5,7 @@
 # 🧬 GeneLab — JavaFX Bioinformatics Toolkit
 
 ![Java](https://img.shields.io/badge/Java-17+-red?logo=java)
-![JavaFX](https://img.shields.io/badge/JavaFX-23-blue?logo=openjdk)
+![JavaFX](https://img.shields.io/badge/JavaFX-21-blue?logo=openjdk)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Build](https://img.shields.io/github/actions/workflow/status/kselionis/GeneLab/ci.yml?label=Build&logo=github)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
