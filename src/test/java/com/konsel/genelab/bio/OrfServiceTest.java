@@ -15,9 +15,23 @@ class OrfServiceTest {
 
     @Test
     void findOrfs_forward() {
-        // ATG --- TAA gives one ORF of length 6 (2 codons)
-        List<Orf> orfs = OrfService.findOrfs("AAATGAAATAA", 6);
+        // ATG TAA gives one ORF of length 6 (2 codons) in frame +1
+        List<Orf> orfs = OrfService.findOrfs("ATGTAA", 6);
         assertTrue(orfs.stream().anyMatch(o -> o.getLenNt() == 6 && o.getFrame() == +1));
+    }
+
+    @Test
+    void findOrfs_offsetFrame() {
+        // ATG starts at index 2 -> frame +3, ATG AAA TAA = 9 nt
+        List<Orf> orfs = OrfService.findOrfs("AAATGAAATAA", 6);
+        assertTrue(orfs.stream().anyMatch(o -> o.getLenNt() == 9 && o.getFrame() == +3));
+    }
+
+    @Test
+    void findOrfs_backToBack() {
+        // Two adjacent ORFs in the same frame must both be found
+        List<Orf> orfs = OrfService.findOrfs("ATGTAAATGTAA", 6);
+        assertEquals(2, orfs.stream().filter(o -> o.getFrame() == +1).count());
     }
 
     @Test

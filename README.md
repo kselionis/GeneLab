@@ -115,7 +115,7 @@ src/
  │   ├─ ui/main_view.fxml
  │   ├─ styles.css
  │   └─ assets/genelab.ico
-src/test/java/... (JUnit 5 tests)
+ └─ test/java/... (JUnit 5 tests)
 ```
 
 ---

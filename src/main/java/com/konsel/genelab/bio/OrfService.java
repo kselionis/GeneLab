@@ -46,7 +46,7 @@ public class OrfService {
                             int dispFrame = sign * (frame + 1); // +1..+3 or -1..-3
                             out.add(new Orf(i, j + 3, dispFrame));
                         }
-                        i = j + 3; // move after stop
+                        i = j; // resume right after the stop codon (loop adds 3)
                         break;
                     }
                     j += 3;
